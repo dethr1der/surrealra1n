@@ -1,5 +1,5 @@
 #!/bin/bash
-CURRENT_VERSION="v2.3 beta 4"
+CURRENT_VERSION="v2.3 beta 10"
 
 if [ "$EUID" -eq 0 ]; then
   echo "ERROR: Do not run this script with sudo or as root."
@@ -877,7 +877,18 @@ elif [[ $dist == 3 ]]; then
     curl -L -o bin/irecovery https://github.com/LukeZGD/Semaphorin/raw/refs/heads/main/Darwin/irecovery
     curl -L -o bin/iBoot64Patcher https://github.com/edwin170/downr1n/raw/refs/heads/main/binaries/Darwin/iBoot64Patcher
     curl -L -o bin/Kernel64Patcher2 https://github.com/LukeZGD/Semaphorin/raw/refs/heads/main/Darwin/Kernel64Patcher
+    # compile sep-bridge by dethr1der
+    gcc sep-bridge/sep-bridge.c -o bin/sepbridge
+    gcc sep-bridge/ascm-bridge-a12-a13.c -o bin/sepfix
+    #
     curl -L -o bin/hfsplus https://github.com/LukeZGD/Legacy-iOS-Kit/raw/refs/heads/main/bin/macos/hfsplus
+    #
+    curl -L -o bin/primepwn https://github.com/LukeZGD/Legacy-iOS-Kit/raw/refs/heads/main/bin/macos/primepwn
+    mkdir -p bin/lib
+    curl -L -o bin/lib/libirecovery-1.0.5.dylib https://github.com/LukeZGD/Legacy-iOS-Kit/raw/refs/heads/test/bin/macos/lib/libirecovery-1.0.5.dylib
+    curl -L -o bin/lib/libimobiledevice-glue-1.0.0.dylib https://github.com/LukeZGD/Legacy-iOS-Kit/raw/refs/heads/test/bin/macos/lib/libimobiledevice-glue-1.0.0.dylib
+    curl -L -o bin/lib/libplist-2.0.12.dylib https://github.com/LukeZGD/Legacy-iOS-Kit/raw/refs/heads/test/bin/macos/lib/libplist-2.0.12.dylib
+    #
     curl -L -o bin/zenity https://github.com/LukeZGD/Legacy-iOS-Kit/raw/refs/heads/main/bin/macos/zenity
     # iboot patcher oops
     curl -L -o ibootpatch.c https://gist.githubusercontent.com/pwnerblu/c759c0060b5167a411b3b3adfcd07572/raw/05cd068ca7ec03d20e85103c1a3778634c8cf346/patch.c
@@ -964,10 +975,18 @@ elif [[ $dist == 3 ]]; then
         gcc ipodtouch6-ios13/mthax.c -o bin/mthaxipod
         gcc ipodtouch6-ios13/bluetoothdhax.c -o bin/bluetoothdpatcher
         gcc ipodtouch6-ios13/wifihax.c -o bin/wifihax
+        # ios 14 beta 2
+        gcc ipodtouch6-ios13/pmuhax-iOS14.c -o bin/pmuipodhax-14
+        gcc ipodtouch6-ios13/kextport-iOS14.c -o bin/kextport-14
+        gcc ipodtouch6-ios13/mthax-iOS14.c -o bin/mthaxipod-14
+        gcc ipodtouch6-ios13/bluetoothdhax-iOS14.c -o bin/bluetoothdpatcher-14
+        gcc ipodtouch6-ios13/wifihax-iOS14.c -o bin/wifihax-14
+        gcc ipodtouch6-ios13/restoredpatcher-iOS14.c -o bin/skipssv
         rm -rf "ipodtouch6-ios13"
     fi
     # done!
     curl -L -o bin/gaster https://github.com/LukeZGD/Legacy-iOS-Kit/raw/refs/heads/main/bin/macos/gaster
+    curl -L -o bin/ipwnder https://github.com/LukeZGD/Legacy-iOS-Kit/raw/refs/heads/main/bin/macos/ipwnder
     curl -L -o bin/tsschecker https://github.com/LukeZGD/Legacy-iOS-Kit/raw/refs/heads/main/bin/macos/tsschecker
     curl -L -o bin/ldid https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus7/ldid_macosx_arm64
     curl -L -o bin/kairos https://github.com/LukeZGD/Semaphorin/raw/refs/heads/main/Darwin/kairos
@@ -1023,7 +1042,16 @@ elif [[ $dist == 4 ]]; then
     curl -L -o bin/irecovery https://github.com/LukeZGD/Semaphorin/raw/refs/heads/main/Darwin/irecovery
     curl -L -o bin/iBoot64Patcher https://github.com/edwin170/downr1n/raw/refs/heads/main/binaries/Darwin/iBoot64Patcher
     curl -L -o bin/Kernel64Patcher2 https://github.com/LukeZGD/Semaphorin/raw/refs/heads/main/Darwin/Kernel64Patcher
+    # compile sep-bridge by dethr1der
+    gcc sep-bridge/sep-bridge.c -o bin/sepbridge
+    gcc sep-bridge/ascm-bridge-a12-a13.c -o bin/sepfix
+    #
     curl -L -o bin/hfsplus https://github.com/LukeZGD/Legacy-iOS-Kit/raw/refs/heads/main/bin/macos/hfsplus
+    curl -L -o bin/primepwn https://github.com/LukeZGD/Legacy-iOS-Kit/raw/refs/heads/main/bin/macos/primepwn
+    mkdir -p bin/lib
+    curl -L -o bin/lib/libirecovery-1.0.5.dylib https://github.com/LukeZGD/Legacy-iOS-Kit/raw/refs/heads/test/bin/macos/lib/libirecovery-1.0.5.dylib
+    curl -L -o bin/lib/libimobiledevice-glue-1.0.0.dylib https://github.com/LukeZGD/Legacy-iOS-Kit/raw/refs/heads/test/bin/macos/lib/libimobiledevice-glue-1.0.0.dylib
+    curl -L -o bin/lib/libplist-2.0.12.dylib https://github.com/LukeZGD/Legacy-iOS-Kit/raw/refs/heads/test/bin/macos/lib/libplist-2.0.12.dylib
     curl -L -o bin/zenity https://github.com/LukeZGD/Legacy-iOS-Kit/raw/refs/heads/main/bin/macos/zenity
     # iboot patcher oops
     curl -L -o ibootpatch.c https://gist.githubusercontent.com/pwnerblu/c759c0060b5167a411b3b3adfcd07572/raw/05cd068ca7ec03d20e85103c1a3778634c8cf346/patch.c
@@ -1110,10 +1138,18 @@ elif [[ $dist == 4 ]]; then
         gcc ipodtouch6-ios13/mthax.c -o bin/mthaxipod
         gcc ipodtouch6-ios13/bluetoothdhax.c -o bin/bluetoothdpatcher
         gcc ipodtouch6-ios13/wifihax.c -o bin/wifihax
+        # ios 14 beta 2
+        gcc ipodtouch6-ios13/pmuhax-iOS14.c -o bin/pmuipodhax-14
+        gcc ipodtouch6-ios13/kextport-iOS14.c -o bin/kextport-14
+        gcc ipodtouch6-ios13/mthax-iOS14.c -o bin/mthaxipod-14
+        gcc ipodtouch6-ios13/bluetoothdhax-iOS14.c -o bin/bluetoothdpatcher-14
+        gcc ipodtouch6-ios13/wifihax-iOS14.c -o bin/wifihax-14
+        gcc ipodtouch6-ios13/restoredpatcher-iOS14.c -o bin/skipssv
         rm -rf "ipodtouch6-ios13"
     fi
     # done!
     curl -L -o bin/gaster https://github.com/LukeZGD/Legacy-iOS-Kit/raw/refs/heads/main/bin/macos/gaster
+    curl -L -o bin/ipwnder https://github.com/LukeZGD/Legacy-iOS-Kit/raw/refs/heads/main/bin/macos/ipwnder
     curl -L -o bin/tsschecker https://github.com/LukeZGD/Legacy-iOS-Kit/raw/refs/heads/main/bin/macos/tsschecker
     curl -L -o bin/ldid https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus7/ldid_macosx_x86_64
     curl -L -o bin/kairos https://github.com/LukeZGD/Semaphorin/raw/refs/heads/main/Darwin/kairos
@@ -1155,7 +1191,15 @@ else
     download_with_retry "https://github.com/LukeZGD/Semaphorin/raw/refs/heads/main/Linux/irecovery" "bin/irecovery" 1024
     download_with_retry "https://github.com/edwin170/downr1n/raw/refs/heads/main/binaries/Linux/iBoot64Patcher" "bin/iBoot64Patcher" 1024
     download_with_retry "https://github.com/LukeZGD/Semaphorin/raw/refs/heads/main/Linux/Kernel64Patcher" "bin/Kernel64Patcher2" 1024
+    # compile sep-bridge by dethr1der
+    gcc sep-bridge/sep-bridge.c -o bin/sepbridge
+    gcc sep-bridge/ascm-bridge-a12-a13.c -o bin/sepfix
+    curl -L -o kerneldiff.c https://gist.githubusercontent.com/pwnerblu/46021f9d633d579bf9e950f66679e37c/raw/93fc81591cfb4b04b5fab13144f68d877a42769d/kerneldiff.c
+    gcc kerneldiff.c -o bin/kerneldiff2
+    rm -rf kerneldiff.c
+    #
     download_with_retry "https://github.com/LukeZGD/Semaphorin/raw/refs/heads/main/Linux/hfsplus" "bin/hfsplus" 1024
+    download_with_retry "https://github.com/LukeZGD/Legacy-iOS-Kit/raw/refs/heads/test/bin/linux/x86_64/primepwn" "bin/primepwn" 1024
     # sshpass
     # iboot patcher oops
     curl -L -o ibootpatch.c https://gist.githubusercontent.com/pwnerblu/c759c0060b5167a411b3b3adfcd07572/raw/05cd068ca7ec03d20e85103c1a3778634c8cf346/patch.c
@@ -1250,22 +1294,22 @@ else
     cd ..
 fi
 
-echo "Checking for dependencies that are required for usbliter8ctl, assuming Python3 is on your system"
+#echo "Checking for dependencies that are required for usbliter8ctl, assuming Python3 is on your system"
 # Check required packages
-PACKAGES=("pyusb" "usb")
-for pkg in "${PACKAGES[@]}"; do
-    if pip3 show "$pkg" &>/dev/null; then
-        version=$(pip3 show "$pkg" | grep Version | awk '{print $2}')
-        echo "$pkg: $version"
-    else
-        echo "$pkg not installed"
-        echo "Running: pip3 install $pkg"
-        if pip3 install "$pkg" 2>&1 | grep -q "externally-managed"; then
-            echo "Externally managed environment detected, retrying with --break-system-packages"
-            pip3 install "$pkg" --break-system-packages
-        fi
-    fi
-done
+#PACKAGES=("pyusb" "usb")
+#for pkg in "${PACKAGES[@]}"; do
+#    if pip3 show "$pkg" &>/dev/null; then
+#        version=$(pip3 show "$pkg" | grep Version | awk '{print $2}')
+#        echo "$pkg: $version"
+#    else
+#        echo "$pkg not installed"
+#        echo "Running: pip3 install $pkg"
+#        if pip3 install "$pkg" 2>&1 | grep -q "externally-managed"; then
+#            echo "Externally managed environment detected, retrying with --break-system-packages"
+#            pip3 install "$pkg" --break-system-packages
+#        fi
+#    fi
+#done
 
 IDEVICE_INFO=$(ideviceinfo 2>&1) || true
 IDEVICE_STATUS=$?
@@ -1328,15 +1372,15 @@ KEY_FILE="keys/$IDENTIFIER.txt"
 
 # BB update determine check
 
-if [[ $IDENTIFIER == iPhone* || $IDENTIFIER == iPad4,2 || $IDENTIFIER == iPad4,3 || $IDENTIFIER == iPad4,5 || $IDENTIFIER == iPad4,6 || $IDENTIFIER == iPad4,8 || $IDENTIFIER == iPad4,9 || $IDENTIFIER == iPad5,2 || $IDENTIFIER == iPad5,4 || $IDENTIFIER == iPad11,2 || $IDENTIFIER == iPad11,4 ]]; then
+if [[ $IDENTIFIER == iPhone* || $IDENTIFIER == iPad4,2 || $IDENTIFIER == iPad4,3 || $IDENTIFIER == iPad4,5 || $IDENTIFIER == iPad4,6 || $IDENTIFIER == iPad4,8 || $IDENTIFIER == iPad4,9 || $IDENTIFIER == iPad5,2 || $IDENTIFIER == iPad5,4 || $IDENTIFIER == iPad11,2 || $IDENTIFIER == iPad11,4 || $IDENTIFIER == iPad11,7 || $IDENTIFIER == iPad12,2 ]]; then
     updatebb_flag="--latest-baseband"
-elif [[ $IDENTIFIER == iPod* || $IDENTIFIER == iPad4,1 || $IDENTIFIER == iPad4,4 || $IDENTIFIER == iPad4,7 || $IDENTIFIER == iPad5,1 || $IDENTIFIER == iPad5,3 || $IDENTIFIER == iPad11,1 || $IDENTIFIER == iPad11,3 ]]; then
+elif [[ $IDENTIFIER == iPod* || $IDENTIFIER == iPad4,1 || $IDENTIFIER == iPad4,4 || $IDENTIFIER == iPad4,7 || $IDENTIFIER == iPad5,1 || $IDENTIFIER == iPad5,3 || $IDENTIFIER == iPad11,1 || $IDENTIFIER == iPad11,3 || $IDENTIFIER == iPad11,6 || $IDENTIFIER == iPad12,1 ]]; then
     updatebb_flag="--no-baseband"
 fi
 
 # changes to device detection stuff
 
-if [[ $IDENTIFIER == iPhone12* ]]; then
+if [[ $IDENTIFIER == iPhone12* || $IDENTIFIER == iPad12* ]]; then
     PMP="t8030pmp.im4p"
 fi
 
@@ -1443,6 +1487,78 @@ elif [[ $IDENTIFIER == iPad11,4 ]]; then
     # ipad doesn't hav haptic firmware
     # ipad wifi version doesn't have wirelesspower firmware
     KERNEL2="kernelcache.release.ipad11x"
+elif [[ $IDENTIFIER == iPad11,6 ]]; then
+    REFER="ipad11b"
+    REFER2="ipad11b"
+    BOARDID="j171aap"
+    BOARDID2="j171a"
+    NAME="iPad (8th generation, Wi-Fi only) ($BOARDID)"
+    AOP14="aopfw-ipad11baop.im4p"
+    AOP="aopfw-ipad11baop.RELEASE.im4p"
+    IOFW="SmartIOFirmware_ASCv2.im4p"
+    GFX="armfw_g11p.im4p"
+    ISP="adc-petra-j17x.im4p"
+    ANE="h11_ane_fw_quin.im4p"
+    AVE="AppleAVE2FW_H11.im4p"
+    MTFW="J171a_Multitouch.im4p"
+    # ipad wifi version doesn't have callan firmware
+    # ipad doesn't hav haptic firmware
+    # ipad wifi version doesn't have wirelesspower firmware
+    KERNEL2="kernelcache.release.ipad11x"
+elif [[ $IDENTIFIER == iPad11,7 ]]; then
+    REFER="ipad11b"
+    REFER2="ipad11b"
+    BOARDID="j172aap"
+    BOARDID2="j172a"
+    NAME="iPad (8th generation, Cellular) ($BOARDID)"
+    AOP14="aopfw-ipad11baop.im4p"
+    AOP="aopfw-ipad11baop.RELEASE.im4p"
+    IOFW="SmartIOFirmware_ASCv2.im4p"
+    GFX="armfw_g11p.im4p"
+    ISP="adc-petra-j17x.im4p"
+    ANE="h11_ane_fw_quin.im4p"
+    AVE="AppleAVE2FW_H11.im4p"
+    MTFW="J172a_Multitouch.im4p"
+    # ipad wifi version doesn't have callan firmware
+    # ipad doesn't hav haptic firmware
+    # ipad wifi version doesn't have wirelesspower firmware
+    KERNEL2="kernelcache.release.ipad11x"
+elif [[ $IDENTIFIER == iPad12,1 ]]; then
+    REFER="ipad12p"
+    REFER2="ipad12p"
+    BOARDID="j181ap"
+    BOARDID2="j181"
+    NAME="iPad (9th generation, Wi-Fi only) ($BOARDID)"
+    AOP14="aopfw-ipad12paop.im4p"
+    AOP="aopfw-ipad12paop.RELEASE.im4p"
+    IOFW="SmartIOFirmware_ASCv2.im4p"
+    GFX="armfw_g12p.im4p"
+    ISP="adc-zelus-j18x.im4p"
+    ANE="h12_ane_fw_metis.im4p"
+    AVE="AppleAVE2FW_H12.im4p"
+    MTFW="J181_Multitouch.im4p"
+    # ipad wifi version doesn't have callan firmware
+    # ipad doesn't hav haptic firmware
+    # ipad wifi version doesn't have wirelesspower firmware
+    KERNEL2="kernelcache.release.ipad12x"
+elif [[ $IDENTIFIER == iPad12,2 ]]; then
+    REFER="ipad12p"
+    REFER2="ipad12p"
+    BOARDID="j182ap"
+    BOARDID2="j182"
+    NAME="iPad (9th generation, Cellular) ($BOARDID)"
+    AOP14="aopfw-ipad12paop.im4p"
+    AOP="aopfw-ipad12paop.RELEASE.im4p"
+    IOFW="SmartIOFirmware_ASCv2.im4p"
+    GFX="armfw_g12p.im4p"
+    ISP="adc-zelus-j18x.im4p"
+    ANE="h12_ane_fw_metis.im4p"
+    AVE="AppleAVE2FW_H12.im4p"
+    MTFW="J182_Multitouch.im4p"
+    # ipad wifi version doesn't have callan firmware
+    # ipad doesn't hav haptic firmware
+    # ipad wifi version doesn't have wirelesspower firmware
+    KERNEL2="kernelcache.release.ipad12x"
 elif [[ $IDENTIFIER == iPhone11,2 ]]; then
     REFER="iphone11"
     REFER2="d321"
@@ -1710,11 +1826,11 @@ if [[ $IDENTIFIER == iPad5* ]]; then
 elif [[ $IDENTIFIER == iPhone10* ]]; then
     LATEST_VERSION="16.7.16"
 elif [[ $IDENTIFIER == iPhone11* ]]; then
-    LATEST_VERSION="18.7.11"
-elif [[ $IDENTIFIER == iPhone12* ]]; then
-    LATEST_VERSION="27.2"
+    LATEST_VERSION="18.7.12"
+elif [[ $IDENTIFIER == iPhone12* || $IDENTIFIER == iPad12* ]]; then
+    LATEST_VERSION="27.2.1"
 elif [[ $IDENTIFIER == iPad11* ]]; then
-    LATEST_VERSION="26.7.2"
+    LATEST_VERSION="26.7.3"
 else
     LATEST_VERSION="12.5.8"
 fi
@@ -1915,13 +2031,13 @@ echo "Checking if this device is in pwned DFU already"
 irecovery_output=$(./bin/irecovery -q 2>/dev/null) || true
 if echo "$irecovery_output" | grep -q "PWND"; then
     echo "Device is pwned!"
-    if [[ $IDENTIFIER == iPhone11* || $IDENTIFIER == iPhone12* || $IDENTIFIER == iPad11* ]]; then
+    if [[ $IDENTIFIER == iPhone11* || $IDENTIFIER == iPhone12* || $IDENTIFIER == iPad11* || $IDENTIFIER == iPad12* ]]; then
         echo "Skipping gaster reset"
     else
         ./bin/gaster reset
     fi
     return
-elif [[ $IDENTIFIER == iPhone11* || $IDENTIFIER == iPhone12* || $IDENTIFIER == iPad11* ]]; then
+elif [[ $IDENTIFIER == iPhone11* || $IDENTIFIER == iPhone12* || $IDENTIFIER == iPad11* || $IDENTIFIER == iPad12* ]]; then
     echo "Proceed to do the following:"
     echo "A12/A13 tether downgrades are for advanced users only. If you don't know what you're doing, DO not proceed"
     echo "Disconnect your device from the computer, then connect it to your Pi Pico"
@@ -1929,7 +2045,11 @@ elif [[ $IDENTIFIER == iPhone11* || $IDENTIFIER == iPhone12* || $IDENTIFIER == i
     read -p "Press enter to continue once device is pwned successfully AND reconnected to the computer"
 else
     echo "Device is not pwned yet, attempting to pwn"
-    ./bin/gaster pwn 
+    if [[ $IDENTIFIER == iPhone6* || $IDENTIFIER == iPad4* ]] && [[ $dist == 3 || $dist == 4 ]]; then
+        ./bin/ipwnder -p
+    else
+        ./bin/gaster pwn 
+    fi
     ./bin/gaster reset
     if [[ $IDENTIFIER == iPhone10,3 || $IDENTIFIER == iPhone10,6 ]]; then
         ./bin/irecovery -f surrealra1n.sh
@@ -2237,6 +2357,23 @@ sudo mv -v sep-firmware.j42d.RELEASE.im4p $sep_path
 
 }
 
+download_tvos13_sep(){
+
+mkdir -p tmp
+sep_path="tmp/sep-firmware.j42d.RELEASE.im4p"
+manifest_path="tmp/BuildManifest-SEP.plist"
+sep_ipsw="https://updates.cdn-apple.com/2026SummerFCS/fullrestores/142-23175/686B5890-EE38-4DFD-9A0D-6848A994D337/AppleTV5,3_26.6.1_23L781_Restore.ipsw"
+curl -L -o tmp/BuildManifest-SEP.plist https://github.com/pwnerblu/cursed-sep-resources/raw/refs/heads/main/BuildManifest-$IDENTIFIER.plist
+sudo ./bin/pzb -g BuildManifest.plist $sep_ipsw
+sudo ./bin/pzb -g Firmware/all_flash/sep-firmware.j42d.RELEASE.im4p $sep_ipsw
+sudo mv -v sep-firmware.j42d.RELEASE.im4p $sep_path
+sudo mv -v BuildManifest.plist $manifest_path
+sudo plutil -replace BuildIdentities.0.Info.DeviceClass -string "$BOARDID" $manifest_path
+sudo plutil -replace BuildIdentities.1.Info.DeviceClass -string "$BOARDID" $manifest_path
+sudo plutil -replace BuildIdentities.2.Info.DeviceClass -string "$BOARDID" $manifest_path
+
+}
+
 download_iphone6_sep(){
 
 mkdir -p tmp
@@ -2271,7 +2408,7 @@ prepatch_ibssibec_fr(){
 sudo mkdir -p /tmp/futurerestore
 mkdir -p work
 ./bin/img4tool -s "$SHSH_PATH" -e -m "$IDENTIFIER-im4m"
-if [[ $IDENTIFIER == iPod7* && $VERSION == 13.* ]]; then
+if [[ $IDENTIFIER == iPod7* && $VERSION == 13.* || $VERSION == 14.* ]]; then
     IPSW_PATH="$restoredir/custom.ipsw"
     BUILD="16H88"   
 fi
@@ -3020,9 +3157,9 @@ cryptex_os_name=${cryptex_os##*/}
 cryptex_app_name=${cryptex_app##*/}
 cryptex_os_name_18=${cryptex_os_18##*/}
 cryptex_app_name_18=${cryptex_app_18##*/}
-if [[ $IDENTIFIER == iPhone12,8 || $IDENTIFIER == iPhone12,1 || $IDENTIFIER == iPhone11,8 || $IDENTIFIER == iPhone12,3 || $IDENTIFIER == iPhone11,2 || $IDENTIFIER == iPad11,1 ]]; then
+if [[ $IDENTIFIER == iPhone12,8 || $IDENTIFIER == iPhone12,1 || $IDENTIFIER == iPhone11,8 || $IDENTIFIER == iPhone12,3 || $IDENTIFIER == iPhone11,2 || $IDENTIFIER == iPad11,1 || $IDENTIFIER == iPad11,6 || $IDENTIFIER == iPad12,1 ]]; then
     IDENTITY="0"
-elif [[ $IDENTIFIER == iPhone11,4 || $IDENTIFIER == iPhone12,5 || $IDENTIFIER == iPad11,2 ]]; then
+elif [[ $IDENTIFIER == iPhone11,4 || $IDENTIFIER == iPhone12,5 || $IDENTIFIER == iPad11,2 || $IDENTIFIER == iPad11,7 || $IDENTIFIER == iPad12,2 ]]; then
     IDENTITY="1"
 elif [[ $IDENTIFIER == iPhone11,6 || $IDENTIFIER == iPad11,3 ]]; then
     IDENTITY="2"
@@ -3079,7 +3216,7 @@ if [[ ($IDENTIFIER == iPhone12*) &&
     cp -v tmp1/Firmware/$LEAPHAPTIC tmp2/Firmware/$LEAPHAPTIC
     cp -v tmp1/Firmware/pmp/$PMP tmp2/Firmware/pmp/$PMP
 fi
-if [[ $IDENTIFIER == iPhone12* ]]; then
+if [[ $IDENTIFIER == iPhone12* || $IDENTIFIER == iPad12* ]]; then
     cp -v tmp1/Firmware/pmp/$PMP tmp2/Firmware/pmp/$PMP
 fi
 cp -v $fs_dmg $fs_dmg_18 # replace rootfs in the IPSW
@@ -3373,27 +3510,15 @@ unzip "$IPSW_PATH" -d tmp1
 unzip "$IPSW_PATH_LATEST" -d tmp2
 mkdir -p work
 # iBSS patching of course because yes
-if [[ $VERSION == 14.0 ]] && [[ $BUILD != 18A373 ]] && [[ $IDENTIFIER == iPhone11* || $IDENTIFIER == iPad11* ]]; then
-    if [[ $IDENTIFIER == iPhone11,8 ]]; then
-        ipsw_url="https://updates.cdn-apple.com/2020SummerFCS/fullrestores/001-46828/6A00C15C-8AEB-490E-A468-04E28C68E7C9/iPhone11,8,iPhone12,1_14.0_18A373_Restore.ipsw"
-    elif [[ $IDENTIFIER == iPhone11,2 || $IDENTIFIER == iPhone11,4 || $IDENTIFIER == iPhone11,6 ]]; then
-        ipsw_url="https://updates.cdn-apple.com/2020SummerFCS/fullrestores/001-46850/8A4DA7D0-40E1-4079-A159-5B0983102B66/iPhone11,2,iPhone11,4,iPhone11,6,iPhone12,3,iPhone12,5_14.0_18A373_Restore.ipsw"
-    elif [[ $IDENTIFIER == iPad11,1 || $IDENTIFIER == iPad11,2 || $IDENTIFIER == iPad11,3 || $IDENTIFIER == iPad11,4 ]]; then
-        ipsw_url="https://updates.cdn-apple.com/2020SummerFCS/fullrestores/001-46551/EFCA25AF-50BE-4712-A9C2-1E760AD99B82/iPad_Spring_2019_14.0_18A373_Restore.ipsw"
-    fi
-    ( cd work && sudo ../bin/pzb -g Firmware/dfu/$IBSS $ipsw_url )
-    ./bin/img4 -i work/$IBSS -o work/iBSS.raw -k $IBSS_KEY
-    ./bin/iBoot64Patcher2 work/iBSS.raw boot/$IDENTIFIER/iBSS.patch 
-    ./bin/iBoot64Patcher2 work/iBSS.raw work/iBSS.patchboot -b "-v"
-    ./bin/iBootpatch2 work/iBSS.patchboot boot/$IDENTIFIER/$VERSION/iBSS.boot
-    ./bin/img4 -i boot/$IDENTIFIER/iBSS.patch -o tmp2/Firmware/dfu/$IBEC -A -T ibec
-elif [[ $VERSION == 14.5* || $VERSION == 14.6* || $VERSION == 14.7* || $VERSION == 14.8* ]] && [[ $IDENTIFIER == iPhone11* || $IDENTIFIER == iPad11* ]]; then
+if [[ $VERSION == 14.5* || $VERSION == 14.6* || $VERSION == 14.7* || $VERSION == 14.8* ]] && [[ $IDENTIFIER == iPhone11* || $IDENTIFIER == iPad11* ]]; then
     if [[ $IDENTIFIER == iPhone11,8 ]]; then
         ipsw_url="https://updates.cdn-apple.com/2021WinterFCS/fullrestores/071-22451/5C8BBEE0-8471-4801-8D85-54D33DEDA50D/iPhone11,8,iPhone12,1_14.4.2_18D70_Restore.ipsw"
     elif [[ $IDENTIFIER == iPhone11,2 || $IDENTIFIER == iPhone11,4 || $IDENTIFIER == iPhone11,6 ]]; then
         ipsw_url="https://updates.cdn-apple.com/2021WinterFCS/fullrestores/071-22729/77571761-8A7F-4F67-BB19-12D9BC82405B/iPhone11,2,iPhone11,4,iPhone11,6,iPhone12,3,iPhone12,5_14.4.2_18D70_Restore.ipsw"
     elif [[ $IDENTIFIER == iPad11,1 || $IDENTIFIER == iPad11,2 || $IDENTIFIER == iPad11,3 || $IDENTIFIER == iPad11,4 ]]; then
         ipsw_url="https://updates.cdn-apple.com/2021WinterFCS/fullrestores/071-22329/CF450435-1EDC-4212-A768-D666A1677EC5/iPad_Spring_2019_14.4.2_18D70_Restore.ipsw"
+    elif [[ $IDENTIFIER == iPad11,6 || $IDENTIFIER == iPad11,7 ]]; then
+        ipsw_url="https://updates.cdn-apple.com/2021WinterFCS/fullrestores/071-22927/FAADDFCC-5211-4389-86CD-0D67BD832EF2/iPad_Educational_2020_14.4.2_18D70_Restore.ipsw"
     fi
     ( cd work && sudo ../bin/pzb -g Firmware/dfu/$IBSS $ipsw_url )
     ./bin/img4 -i work/$IBSS -o work/iBSS.raw -k $IBSS_KEY
@@ -3422,22 +3547,12 @@ else
     ./bin/img4 -i boot/$IDENTIFIER/iBSS.patch -o tmp2/Firmware/dfu/$IBEC -A -T ibec
 fi
 #
-if [[ $IDENTIFIER == iPhone11* || $IDENTIFIER == iPad11* ]] && [[ $BUILD != 18A5342e ]]; then
-    # update rd stuff
-    restore_ramdisk_dmg=$(find_dmg tmp1 largest 1073741824)
-    restored="restored_update"
-elif [[ $IDENTIFIER == iPhone12* ]] && [[ $VERSION == 14.* || $VERSION == 15.* ]]; then
-    # update rd stuff
-    restore_ramdisk_dmg=$(find_dmg tmp1 largest 1073741824)
-    restored="restored_update"
-else
-    restore_ramdisk_dmg=$(find_dmg tmp1 smallest)
-    restored="restored_external"
-fi
+restore_ramdisk_dmg=$(find_dmg tmp1 smallest)
+restored="restored_external"
 if [[ $LATEST_VERSION == 18.* ]]; then
     restore_ramdisk_dmg_18=$(find_dmg tmp2 largest 179000000)
 elif [[ $LATEST_VERSION == 27.* ]]; then
-    restore_ramdisk_dmg_18=$(find_dmg tmp2 largest 244000000)
+    restore_ramdisk_dmg_18=$(find_dmg tmp2 largest 246000000)
 elif [[ $LATEST_VERSION == 26.* ]]; then
     restore_ramdisk_dmg_18=$(find_dmg tmp2 largest 232784000)
 fi
@@ -3484,7 +3599,7 @@ if [[ ($IDENTIFIER == iPhone12*) &&
     cp -v tmp1/Firmware/$LEAPHAPTIC tmp2/Firmware/$LEAPHAPTIC
     cp -v tmp1/Firmware/pmp/$PMP tmp2/Firmware/pmp/$PMP
 fi
-if [[ $IDENTIFIER == iPhone12* ]]; then
+if [[ $IDENTIFIER == iPhone12* || $IDENTIFIER == iPad12* ]]; then
     cp -v tmp1/Firmware/pmp/$PMP tmp2/Firmware/pmp/$PMP
 fi
 cp -v $fs_dmg $fs_dmg_18 # replace rootfs in the IPSW
@@ -3493,10 +3608,14 @@ cp -v tmp1/Firmware/$ramdisk_dmg_name.trustcache tmp2/Firmware/$ramdisk_dmg_name
 ./bin/img4 -i tmp1/$KERNEL -o work/kernel.raw
 if [[ $VERSION == 14.* ]]; then
     ./bin/Kernel64Patcher3 work/kernel.raw work/kernelboot.patch -b # use kernel64patcher3, properly patch trust evaluation check on ios 14 arm64e
+    mv -v work/kernelboot.patch work/kernelboot.patc
+    ./bin/sepfix work/kernelboot.patc work/kernelboot.patch # Required. This is to fix native activation, as latest SEP breaks CredentialManager requests that are not within iOS 16+ format.
 elif [[ $VERSION == 13.* ]]; then
     ./bin/Kernel64Patcher3 work/kernel.raw work/kernelboot.patch -b13 -n # make booting take less time (added -b13 to hopefully fix haptics issue)
 else
     ./bin/Kernel64Patcher3 work/kernel.raw work/kernelboot.patch -we
+    mv -v work/kernelboot.patch work/kernelboot.patc
+    ./bin/sepfix work/kernelboot.patc work/kernelboot.patch # Required. This is to fix native activation, as latest SEP breaks CredentialManager requests that are not within iOS 16+ format.
 fi
 ./bin/kerneldiff work/kernel.raw work/kernelboot.patch work/kernelboot.diff
 rm -rf tmp2/$KERNEL
@@ -3601,15 +3720,8 @@ pwn_device
 sleep 5
 
 echo "Sending iBSS"
-if [[ $IDENTIFIER == iPhone11* || $IDENTIFIER == iPhone12* || $IDENTIFIER == iPad11* ]]; then
-    curl -L -o bin/liter8ctl https://github.com/ahmadkamal09999-tech/usbliter8/raw/refs/heads/main/usbliter8ctl
-    if [[ $dist == 1 || $dist == 2 || $dist == 5 ]]; then
-        python3 bin/liter8ctl boot $bootdir/iBSS.boot || true
-        echo "If you see the error: No such device (it may have been disconnected)"
-        echo "This error is normal on Linux as long as the Device actually starts booting after iBSS is sent."
-    else
-        python3 bin/liter8ctl boot $bootdir/iBSS.boot
-    fi
+if [[ $IDENTIFIER == iPhone11* || $IDENTIFIER == iPhone12* || $IDENTIFIER == iPad11* || $IDENTIFIER == iPad12* ]]; then
+    LD_LIBRARY_PATH="lib" ./bin/primepwn $bootdir/iBSS.boot
     echo "Device should now boot"
     exit 0
 fi
@@ -3621,7 +3733,7 @@ fi
 sleep 5
 echo "Sending iBEC"
 ./bin/irecovery -f $bootdir/iBEC.img4
-if [[ $IDENTIFIER == iPad5* && $VERSION == 16.* || $IDENTIFIER == iPod7* && $VERSION == 13.* ]]; then
+if [[ $IDENTIFIER == iPad5* && $VERSION == 16.* ]]; then
     echo "Device should now boot"
     exit 0
 fi
@@ -3683,7 +3795,7 @@ mkdir -p boot/$IDENTIFIER/$VERSION
 if [[ $VERSION == 12.* || $VERSION == 13.* || $VERSION == 14.* || $VERSION == 15.* ]]; then
     unzip -j "$IPSW_PATH" "Firmware/*.dmg.trustcache" -d work
     trustcache_use=$(ls -S work/*.trustcache 2>/dev/null | head -n 1)
-    ./bin/img4 -i $trustcache_use -o $bootdir/Trustcache.img4
+    ./bin/img4 -i $trustcache_use -o $bootdir/Trustcache.img4 -T rtsc -M $im4m
 fi
 unzip -j "$IPSW_PATH" "$krnl" -d work
 ./bin/$ibootpatcher work/iBSS.raw work/iBSS.patch
@@ -3691,10 +3803,10 @@ unzip -j "$IPSW_PATH" "$krnl" -d work
 if [[ $IDENTIFIER == iPhone10* ]]; then
     ./bin/iBoot64Patcher work/iBSS.raw work/iBSS.patch -l -b "-v"
 fi
-if [[ $IDENTIFIER == iPod7* && $VERSION == 13.* ]]; then
-    mv -v work/iBEC.patch work/iBEC.patc
-    ./bin/iBootpatch2 work/iBEC.patc work/iBEC.patch
-fi
+#if [[ $IDENTIFIER == iPod7* && $VERSION == 13.* ]]; then
+#    mv -v work/iBEC.patch work/iBEC.patc
+#    ./bin/iBootpatch2 work/iBEC.patc work/iBEC.patch
+#fi
 ./bin/img4 -i work/iBSS.patch -o $bootdir/iBSS.img4 -A -T ibss -M $im4m
 ./bin/img4 -i work/iBEC.patch -o $bootdir/iBEC.img4 -A -T ibec -M $im4m
 ./bin/img4 -i work/$DEVICETREE -o $bootdir/DeviceTree.img4 -T rdtr -M $im4m
@@ -4013,17 +4125,10 @@ fi
 
 if [[ $VERSION == 14.* || $VERSION == 15.* ]]; then
     echo "SEP is partially incompatible, read the following:"
-    echo "The device will be unable to activate after the restore."
     echo "Sideloading outside of TrollStore may or may not work, your mileage may vary."
     echo "And potentially other broken features"
     echo "You cannot set a Passcode or use Touch ID because of BPR being enforced"
-    if [[ $IDENTIFIER == iPhone11* || $IDENTIFIER == iPad11* ]]; then
-        echo "You will need to tether restore to 14.0 beta 4 first, activate the device, then tether restore to the desired version."
-    elif [[ $IDENTIFIER == iPhone12* ]]; then
-        echo "You will need to tether restore to iOS 13.4 - 13.7 first, activate the device (may have to activate via Finder/iTunes/Legacy iOS Kit), then tether restore to the desired version."
-        echo "You may also stay on iOS 13 if desired more than iOS 14/15."
-        echo "Haptic home button will not work."
-    fi
+    echo "Haptic home button will not work if device is an SE 2."
     read -p "Press enter to continue"
 elif [[ $VERSION == 16.* ]]; then
     echo "Haptic home button will not work."
@@ -4046,6 +4151,10 @@ elif [[ $VERSION == 16.* ]]; then
     fi
     read -p "Press enter to continue"
 elif [[ $VERSION == 17.* ]]; then
+    if [[ $IDENTIFIER == iPad11,6 || $IDENTIFIER == iPad11,7 || $IDENTIFIER == iPad12* ]]; then
+        echo "Unsupported downgrade target, 17.x downgrades are not implemented fully for iPad 8 and 9"
+        exit 1
+    fi
     echo "iOS 17.x support is really experimental."
     echo "You may experience a ton of issues (including broken baseband on certain devices), as we have to patch things to get the device booted."
     echo "Device will be unable to activate. Do not flood GitHub issues when your device cannot activate."
@@ -4102,18 +4211,7 @@ else
 fi
 pwn_device
 det_rsep_flag
-curl -L -o bin/liter8ctl https://github.com/ahmadkamal09999-tech/usbliter8/raw/refs/heads/main/usbliter8ctl
-if [[ $dist == 1 || $dist == 2 || $dist == 5 ]]; then
-    python3 bin/liter8ctl boot boot/$IDENTIFIER/iBSS.patch || true
-    echo "If you see the error: No such device (it may have been disconnected)"
-    echo "This error is normal on Linux as long as the Device enters iBSS recovery mode (screen Should remain blank but be detected as Recovery mode device)."
-elif [[ $macos_ver == 27.* || $macos_ver == 26.* || $macos_ver == 15.* || $macos_ver == 14.* || $macos_ver == 13.* || $macos_ver == 12.* ]]; then
-    python3 bin/liter8ctl boot boot/$IDENTIFIER/iBSS.patch || true
-    echo "usbliter8ctl may error out."
-    echo "The error may be normal as long as the Device enters iBSS recovery mode (screen Should remain blank but be detected as Recovery mode device)."
-else
-    python3 bin/liter8ctl boot boot/$IDENTIFIER/iBSS.patch 
-fi
+LD_LIBRARY_PATH="lib" ./bin/primepwn boot/$IDENTIFIER/iBSS.patch 
 sleep 6
 echo "Checking if device is in Recovery mode"
 MODE=$(./bin/irecovery -q 2>/dev/null | grep "^MODE:" | cut -d ':' -f2 | xargs) || true
@@ -4250,6 +4348,9 @@ fi
 rm -rf $rootfs_dmg
 # dyld patches
 if [[ $VERSION == 7.* || $VERSION == 8.* ]]; then
+    ./bin/hfsplus work/rootfs.raw grow $grow_to
+fi
+if [[ $VERSION == 7.* || $VERSION == 8.* ]]; then
     if [[ $VERSION == 7.* ]]; then
         dsc_patch_version="-7"
     else
@@ -4269,9 +4370,6 @@ if [[ $VERSION == 7.* || $VERSION == 8.* ]]; then
     rm -rf dyld.*
     ./bin/hfsplus work/rootfs.raw chmod 755 System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64
     ./bin/hfsplus work/rootfs.raw chown 0:0 System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64
-fi
-if [[ $VERSION == 7.* || $VERSION == 8.* ]]; then
-    ./bin/hfsplus work/rootfs.raw grow $grow_to
 fi
 if [[ $VERSION == 8.* ]]; then
     # root filesystem patches + untethered jailbreak. containermanagerd patch is especially relevant, as it actually makes it so that iOS will boot even with incompatible SEP without seprmvr64 kernel patches.
@@ -4370,6 +4468,11 @@ else
     ECID_DEC="$ECID"
 fi
 
+if [[ $IDENTIFIER == iPhone6,1 && $VERSION == 7.0 ]]; then
+    sep_bridge_use=1
+else
+    sep_bridge_use=0
+fi
 
 mkdir -p noseprestore/$IDENTIFIER/$VERSION
 IBSS_KEY=$(grep "ibss-$VERSION:" "$KEY_FILE" | cut -d':' -f2 | xargs)
@@ -4398,6 +4501,9 @@ rm -rf $rootfslatest_dmg
 ./bin/dmg extract $rootfs_dmg tmp1/rootfs.raw -k $ROOT_KEY
 # dyld patches
 if [[ $VERSION == 7.* || $VERSION == 8.* ]]; then
+    ./bin/hfsplus tmp1/rootfs.raw grow $grow_to
+fi
+if [[ $VERSION == 7.* || $VERSION == 8.* ]] && [[ $sep_bridge_use == 0 ]]; then
     if [[ $VERSION == 7.* ]]; then
         dsc_patch_version="-7"
     else
@@ -4416,9 +4522,6 @@ if [[ $VERSION == 7.* || $VERSION == 8.* ]]; then
     ./bin/hfsplus tmp1/rootfs.raw chmod 755 System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64
     ./bin/hfsplus tmp1/rootfs.raw chown 0:0 System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64
 fi
-if [[ $VERSION == 7.* || $VERSION == 8.* ]]; then
-    ./bin/hfsplus tmp1/rootfs.raw grow $grow_to
-fi
 if [[ $VERSION == 9.* ]]; then
     echo "Skipping removal of powerd"
 else
@@ -4426,7 +4529,7 @@ else
     echo "Removing powerd"
     ./bin/hfsplus tmp1/rootfs.raw rm System/Library/CoreServices/powerd.bundle/powerd
     ./bin/hfsplus tmp1/rootfs.raw rm System/Library/LaunchDaemons/com.apple.powerd.plist
-    if [[ $VERSION == 7.0* ]] && [[ $IDENTIFIER == iPhone6* ]]; then
+    if [[ $VERSION == 7.0* ]] && [[ $IDENTIFIER == iPhone6* ]] && [[ $sep_bridge_use == 0 ]]; then
         # fixes
         ./bin/hfsplus tmp1/rootfs.raw rm usr/libexec/biometrickitd
         ./bin/hfsplus tmp1/rootfs.raw rm System/Library/LaunchDaemons/com.apple.biometrickitd.plist
@@ -4469,20 +4572,9 @@ if [[ $JAILBREAK == 1 ]] && [[ $VERSION == 7.* ]]; then
     fi
     curl -L -o tmp1/freeze.tar.gz https://github.com/LukeZGD/Legacy-iOS-Kit/raw/refs/heads/main/resources/jailbreak/freeze.tar.gz
     curl -L -o tmp1/untether.tar $untether
-    curl -L -o tmp1/substrate.tar https://github.com/LukeZGD/Legacy-iOS-Kit/raw/refs/heads/main/resources/jailbreak/cydiasubstrate.tar
-    curl -L -o tmp1/tweak.zip https://github.com/DevTweaker/Tweak/raw/refs/heads/main/scs-wifi-fix-ios7_1.0.1_iphoneos-arm.deb.zip
-    unzip tmp1/tweak.zip -d tmp1/tweak
-    ( cd tmp1/tweak && ar -x scs-wifi-fix-ios7_1.0.1_iphoneos-arm.deb )
-    gzip -d tmp1/tweak/data.tar.gz
     gzip -d tmp1/freeze.tar.gz
     ./bin/hfsplus tmp1/rootfs.raw untar tmp1/freeze.tar
     ./bin/hfsplus tmp1/rootfs.raw untar tmp1/untether.tar
-    # remove patcyh
-    ./bin/hfsplus tmp1/rootfs.raw rm Library/MobileSubstrate/DynamicLibraries/patcyh.plist
-    ./bin/hfsplus tmp1/rootfs.raw rm Library/MobileSubstrate/DynamicLibraries/patcyh.dylib
-    ./bin/hfsplus tmp1/rootfs.raw untar tmp1/substrate.tar
-    # add Wi-Fi fixes, thanks to DevTweaker
-    ./bin/hfsplus tmp1/rootfs.raw untar tmp1/tweak/data.tar
     # stop stashing
     touch .cydia_no_stash
     ./bin/hfsplus tmp1/rootfs.raw add .cydia_no_stash .cydia_no_stash
@@ -4560,21 +4652,23 @@ unzip -j "$IPSW_PATH" "$KERNEL10" -d work
 ./bin/img4 -i work/iBSS.patch -o $bootdir/iBSS.img4 -A -T ibss -M $im4m
 ./bin/img4 -i work/iBEC.patch -o $bootdir/iBEC.img4 -A -T ibec -M $im4m
 ./bin/img4 -i work/DeviceTree.im4p -o $bootdir/DeviceTree.img4 -T rdtr -M $im4m
-if [[ $VERSION == 7.* ]]; then
+if [[ $VERSION == 7.0 && $IDENTIFIER == iPhone6,1 ]]; then
+    ./bin/sepbridge patch kernel work/kernel.raw work/kernel.patch
+elif [[ $VERSION == 7.* ]]; then
     ./bin/Kernel64Patcher2 work/kernel.raw work/kernel.patch -u 7 -m 7 -e 7 -f 7 -k
 elif [[ $VERSION == 8.* ]]; then
     ./bin/Kernel64Patcher2 work/kernel.raw work/kernel.patch -u 8 -e 8 -f 8 -m 8 -g
 else
     ./bin/Kernel64Patcher2 work/kernel.raw work/kernel.patch -u 9 -f 9 -k -v
 fi
-./bin/kerneldiff work/kernel.raw work/kernel.patch work/kernel.diff
+if [[ $VERSION == 7.0 && $IDENTIFIER == iPhone6,1 ]]; then
+    ./bin/kerneldiff2 work/kernel.raw work/kernel.patch work/kernel.diff
+else
+    ./bin/kerneldiff work/kernel.raw work/kernel.patch work/kernel.diff
+fi
 ./bin/img4 -i work/kernel.im4p -o $bootdir/Kernelcache.img4 -T rkrn -P work/kernel.diff -J -M $im4m || true
 rm -rf "work"
 echo "Boot files have been created successfully! You may now boot, assuming the restore has succeeded."
-if [[ $VERSION == 7.* ]] && [[ $JAILBREAK == 1 ]]; then
-    echo "Keep in mind, it may take a few boot attempts for the Wi-Fi jailbreak tweak to work"
-    echo "Do not expect password protected Wi-Fi to connect instantly on Setup screen. You may need to head to the Home Screen first (and potentially do a few reboots), for the Wi-Fi tweak to work."
-fi
 
 }
 
@@ -4591,9 +4685,46 @@ if [[ -z "$SHSH_PATH" ]]; then
 fi
 ./bin/img4tool -s "$SHSH_PATH" -e -m "$IDENTIFIER-im4m"
 im4m="$IDENTIFIER-im4m"
-
+IBSS_KEY=$(grep "ibss-10.3:" "$KEY_FILE" | cut -d':' -f2 | xargs)
+IBEC_KEY=$(grep "ibec-10.3:" "$KEY_FILE" | cut -d':' -f2 | xargs)
+if [[ $IDENTIFIER == iPhone7,2 ]]; then
+    ipsw_url="http://appldnld.apple.com/ios10.3/091-02962-20170327-7584E8B4-0D86-11E7-B580-8CCE122AC769/iPhone_4.7_10.3_14E277_Restore.ipsw"
+elif [[ $IDENTIFIER == iPhone7,1 ]]; then
+    ipsw_url="http://appldnld.apple.com/ios10.3/091-02950-20170327-75843ACC-0D86-11E7-ACCC-80CE122AC769/iPhone_5.5_10.3_14E277_Restore.ipsw"
+elif [[ $IDENTIFIER == iPad5* ]]; then
+    ipsw_url="http://appldnld.apple.com/ios10.3/091-02967-20170327-758827FE-0D86-11E7-9B30-90CE122AC769/iPad_64bit_TouchID_10.3_14E277_Restore.ipsw"
+elif [[ $IDENTIFIER == iPad4* ]]; then
+    ipsw_url="http://appldnld.apple.com/ios10.3/091-02965-20170327-758BACE4-0D86-11E7-9129-8ECE122AC769/iPad_64bit_10.3_14E277_Restore.ipsw"
+elif [[ $IDENTIFIER == iPhone6* ]]; then
+    ipsw_url="http://appldnld.apple.com/ios10.3/091-02949-20170327-7584B286-0D86-11E7-A4FA-7ECE122AC769/iPhone_4.0_64bit_10.3_14E277_Restore.ipsw"
+fi
+mkdir -p work
+( cd work && sudo ../bin/pzb -g Firmware/dfu/$IBSS $ipsw_url )
+( cd work && sudo ../bin/pzb -g Firmware/dfu/$IBEC $ipsw_url )
+./bin/img4 -i work/$IBSS -o work/iBSS.dec -k $IBSS_KEY
+./bin/img4 -i work/$IBEC -o work/iBEC.dec -k $IBEC_KEY
+./bin/iBoot64Patcher work/iBSS.dec work/iBSS.patch
+./bin/iBoot64Patcher work/iBEC.dec work/iBEC.patch
+./bin/img4 -i work/iBSS.patch -o work/iBSS.img4 -A -T ibss -M $im4m
+./bin/img4 -i work/iBEC.patch -o work/iBEC.img4 -A -T ibec -M $im4m
 dfu_helper
 pwn_device
+sleep 5
+ECID=$(./bin/irecovery -q 2>/dev/null | grep "^ECID:" | cut -d ':' -f2 | xargs) || true
+mkdir -p boot
+echo "$VERSION" > boot/$ECID.txt
+./bin/irecovery -f work/iBSS.img4
+sleep 5
+./bin/irecovery -f work/iBEC.img4
+sleep 5
+echo "Checking if device is in Recovery mode"
+MODE=$(./bin/irecovery -q 2>/dev/null | grep "^MODE:" | cut -d ':' -f2 | xargs) || true
+if [[ $MODE == Recovery ]]; then
+    echo "Device has been detected in Recovery mode."
+else
+    echo "Device not detected in Recovery. Exiting"
+    exit 1
+fi
 sleep 5
 ECID=$(./bin/irecovery -q 2>/dev/null | grep "^ECID:" | cut -d ':' -f2 | xargs) || true
 mkdir -p boot
@@ -4660,11 +4791,18 @@ other_device(){
 ./bin/img4 -i tmp1/iBSS.patch -o tmp2/Firmware/dfu/$IBSS -A -T ibss
 ./bin/img4 -i tmp1/iBEC.patch -o tmp2/Firmware/dfu/$IBEC -A -T ibec
 ./bin/img4 -i tmp1/Firmware/all_flash/$ALLFLASH/$DEVICETREE -o tmp1/DeviceTree.raw -k $DTRE_KEY
-perl -pi -e 's/content-protect/content-protecV/g' tmp1/DeviceTree.raw
+if [[ $sep_bridge_use == 1 ]]; then
+    # No thank you.
+    echo "Content-protection patch? Not needed!"
+else
+    perl -pi -e 's/content-protect/content-protecV/g' tmp1/DeviceTree.raw
+fi
 ./bin/img4 -i tmp1/DeviceTree.raw -o tmp2/Firmware/all_flash/$DEVICETREE -A -T rdtr
 ./bin/img4 -i tmp1/$KERNEL10 -o tmp1/kernel.raw -k $KRNL_KEY
 ./bin/img4 -i tmp1/$KERNEL10 -o tmp1/kernel.im4p -k $KRNL_KEY -D
-if [[ $VERSION == 7.* ]]; then
+if [[ $VERSION == 7.0 && $IDENTIFIER == iPhone6,1 ]]; then
+    ./bin/sepbridge patch restore-kernel tmp1/kernel.raw tmp1/kernel.patch
+elif [[ $VERSION == 7.* ]]; then
     ./bin/Kernel64Patcher2 tmp1/kernel.raw tmp1/kernel.patch -u 7 -m 7 -e 7 -f 7 -k
 elif [[ $VERSION == 8.* ]]; then
     ./bin/Kernel64Patcher2 tmp1/kernel.raw tmp1/kernel.patch -u 8 -t -p -e 8 -f 8 -a -m 8 -g -s -d
@@ -4820,21 +4958,21 @@ if [[ ! -f "$IPSW_PATH_LATEST" ]]; then
     exit 1
 fi
 
-echo "Here is the following things that may happen on seprmvr64 restore:"
-echo "1. Touch ID will not work"
-echo "2. Passcode will not work"
-if [[ $VERSION == 7.* ]] && [[ $JAILBREAK == 1 ]]; then
-    echo "3. Password protected Wi-Fi networks do not work by default, but since jailbreak is enabled on this restore, we will install a tweak that fixes Wi-Fi with passwords."
-    echo "Wi-Fi fix tweak used is from https://github.com/DevTweaker/Tweak (thanks to them for making the Wi-Fi fix)"
+if [[ $IDENTIFIER == iPhone6,1 && $VERSION == 7.0 ]]; then
+    echo "Everything SEP-related should work as we use SEP bridge here."
+    echo "Battery life may be affected on iOS 7/8, because we use a workaround there to make deep sleep panics not occur"
 else
+    echo "Here is the following things that may happen on seprmvr64 restore:"
+    echo "1. Touch ID will not work"
+    echo "2. Passcode will not work"
     echo "3. Password protected Wi-Fi networks will not work"
+    echo "4. Battery life may be affected on iOS 7/8, because we use a workaround there to make deep sleep panics not occur"
+    echo "5. Potentially other broken features"
+    if [[ $IDENTIFIER == iPad5,2 || $IDENTIFIER == iPad5,4 || $IDENTIFIER == iPhone7* ]]; then
+        echo "6. Baseband will not work."
+    fi
+    read -p "Press enter to continue"
 fi
-echo "4. Battery life may be affected on iOS 7/8, because we use a workaround there to make deep sleep panics not occur"
-echo "5. Potentially other broken features"
-if [[ $IDENTIFIER == iPad5,2 || $IDENTIFIER == iPad5,4 || $IDENTIFIER == iPhone7* ]]; then
-    echo "6. Baseband will not work."
-fi
-read -p "Press enter to continue"
 
 restoredir="noseprestore/$IDENTIFIER/$VERSION"
 stitch_activation=0
@@ -5139,14 +5277,72 @@ rootfs_13_dmg=$(find_dmg tmp2 largest)
 rootfs_13_ipad_dmg=$(find_dmg tmp3 largest)
 rootfs_13_dmg_name=${rootfs_13_dmg##*/}
 rootfs_12_dmg_name=${rootfs_12_dmg##*/}
-( cd work && sudo ../bin/pzb -g kernelcache.release.n71 https://updates.cdn-apple.com/2019FallFCS/fullrestores/091-99496/DCDE77CC-D986-11E9-AC76-A120DCDBD6A3/iPhone_4.7_13.1_17A844_Restore.ipsw )
+if [[ $VERSION == 13.1 ]]; then
+    url_13kdonor="https://updates.cdn-apple.com/2019FallFCS/fullrestores/091-99496/DCDE77CC-D986-11E9-AC76-A120DCDBD6A3/iPhone_4.7_13.1_17A844_Restore.ipsw"
+elif [[ $VERSION == 13.1.1 ]]; then
+    url_13kdonor="https://updates.cdn-apple.com/2019FallFCS/fullrestores/061-18421/E8F8D60E-DED8-11E9-A685-B200DC34986D/iPhone_4.7_13.1.1_17A854_Restore.ipsw"
+    cp -v hax/DeviceTree.$BOARDID.13.1.im4p hax/DeviceTree.$BOARDID.$VERSION.im4p
+elif [[ $VERSION == 13.1.2 ]]; then
+    url_13kdonor="https://updates.cdn-apple.com/2019FallFCS/fullrestores/061-22597/37272F4C-E18B-11E9-9F72-B96496A9EC6E/iPhone_4.7_13.1.2_17A860_Restore.ipsw"
+    cp -v hax/DeviceTree.$BOARDID.13.1.im4p hax/DeviceTree.$BOARDID.$VERSION.im4p
+elif [[ $VERSION == 13.1.3 ]]; then
+    url_13kdonor="https://updates.cdn-apple.com/2019FallFCS/fullrestores/061-30582/2A093596-EB7A-11E9-9505-C810329334FA/iPhone_4.7_13.1.3_17A878_Restore.ipsw"
+    cp -v hax/DeviceTree.$BOARDID.13.1.im4p hax/DeviceTree.$BOARDID.$VERSION.im4p
+elif [[ $VERSION == 13.2 ]]; then
+    url_13kdonor="https://updates.cdn-apple.com/2019FallFCS/fullrestores/041-81237/FC3D299A-F4E5-11E9-8B5E-B8C134390AC5/iPhone_4.7_13.2_17B84_Restore.ipsw"
+    cp -v hax/DeviceTree.$BOARDID.13.1.im4p hax/DeviceTree.$BOARDID.$VERSION.im4p
+elif [[ $VERSION == 13.2.2 ]]; then
+    url_13kdonor="https://updates.cdn-apple.com/2019FallFCS/fullrestores/061-44764/8C70B8EE-FEB7-11E9-A907-8BA5C8948948/iPhone_4.7_13.2.2_17B102_Restore.ipsw"
+    cp -v hax/DeviceTree.$BOARDID.13.1.im4p hax/DeviceTree.$BOARDID.$VERSION.im4p
+elif [[ $VERSION == 13.2.3 ]]; then
+    url_13kdonor="https://updates.cdn-apple.com/2019FallFCS/fullrestores/061-49226/779BBAEC-0699-11EA-90BD-E7814E39EDC0/iPhone_4.7_13.2.3_17B111_Restore.ipsw"
+    cp -v hax/DeviceTree.$BOARDID.13.1.im4p hax/DeviceTree.$BOARDID.$VERSION.im4p
+elif [[ $VERSION == 13.3 ]]; then
+    url_13kdonor="https://updates.cdn-apple.com/2019FallFCS/fullrestores/061-61296/1EFCEDB4-179E-11EA-B3B3-D73E73E9483A/iPhone_4.7_13.3_17C54_Restore.ipsw"
+elif [[ $VERSION == 13.3.1 ]]; then
+    url_13kdonor="https://updates.cdn-apple.com/2020WinterFCS/fullrestores/061-40755/14CBA7B2-A991-4576-A35D-DC6FD20AD078/iPhone_4.7_13.3.1_17D50_Restore.ipsw"
+    cp -v hax/DeviceTree.$BOARDID.13.3.im4p hax/DeviceTree.$BOARDID.$VERSION.im4p
+elif [[ $VERSION == 13.4 ]]; then
+    url_13kdonor="https://updates.cdn-apple.com/2020WinterFCS/fullrestores/041-42891/8A1E8275-50BE-4BE4-B6F0-B66E3B2DD32A/iPhone_4.7_13.4_17E255_Restore.ipsw"
+elif [[ $VERSION == 13.4.1 ]]; then
+    url_13kdonor="https://updates.cdn-apple.com/2020WinterFCS/fullrestores/061-91200/C441212E-ED23-4C29-8154-7CA399789F04/iPhone_4.7_13.4.1_17E262_Restore.ipsw"
+    cp -v hax/DeviceTree.$BOARDID.13.4.im4p hax/DeviceTree.$BOARDID.$VERSION.im4p
+elif [[ $VERSION == 13.5 ]]; then
+    url_13kdonor="https://updates.cdn-apple.com/2020SpringFCS/fullrestores/061-72111/8BEB34D4-5B1E-4965-A6F2-D379C0F06807/iPhone_4.7_13.5_17F75_Restore.ipsw"
+    cp -v hax/DeviceTree.$BOARDID.13.4.im4p hax/DeviceTree.$BOARDID.$VERSION.im4p
+elif [[ $VERSION == 13.5.1 ]]; then
+    url_13kdonor="https://updates.cdn-apple.com/2020SpringFCS/fullrestores/001-09206/5B63483A-A082-11EA-884D-8CEDF1CFE6E8/iPhone_4.7_13.5.1_17F80_Restore.ipsw"
+    cp -v hax/DeviceTree.$BOARDID.13.4.im4p hax/DeviceTree.$BOARDID.$VERSION.im4p
+elif [[ $VERSION == 13.6 ]]; then
+    url_13kdonor="https://updates.cdn-apple.com/2020SummerSeed/fullrestores/061-93030/3DCE8FA6-CA00-4B08-958D-5F60944CB8AE/iPhone_4.7_13.6_17G68_Restore.ipsw"
+    cp -v hax/DeviceTree.$BOARDID.13.4.im4p hax/DeviceTree.$BOARDID.$VERSION.im4p
+elif [[ $VERSION == 13.6.1 ]]; then
+    url_13kdonor="https://updates.cdn-apple.com/2020SummerFCS/fullrestores/001-29260/77973A75-1135-447E-A73C-87DE328279C2/iPhone_4.7_13.6.1_17G80_Restore.ipsw"
+    cp -v hax/DeviceTree.$BOARDID.13.4.im4p hax/DeviceTree.$BOARDID.$VERSION.im4p
+elif [[ $VERSION == 13.7 ]]; then
+    url_13kdonor="https://updates.cdn-apple.com/2020SummerFCS/fullrestores/001-42024/73041E63-F21C-4688-8BF2-3F8FD1C4A34E/iPhone_4.7_13.7_17H35_Restore.ipsw"
+    cp -v hax/DeviceTree.$BOARDID.13.4.im4p hax/DeviceTree.$BOARDID.$VERSION.im4p
+elif [[ $VERSION == 14.0 && $BUILD == 18A5319i ]]; then
+    url_13kdonor="https://updates.cdn-apple.com/2020SummerSeed/fullrestores/001-24195/0BBDF968-D415-4F92-B58B-E604A9FAACE6/iPhone_4.7_14.0_18A5319i_Restore.ipsw"
+fi
+( cd work && sudo ../bin/pzb -g kernelcache.release.n71 $url_13kdonor )
 # DeviceTree
-./bin/img4 -i hax/DeviceTree.$BOARDID.$VERSION.im4p -o work/DeviceTree.raw
-perl -pi -e 's/content-protect/content-protecV/g' work/DeviceTree.raw # disable data volume encryption temporarily as we are using iOS 12 SEP
-./bin/img4 -i work/DeviceTree.raw -o tmp1/Firmware/all_flash/$DEVICETREE -A -T dtre
+if [[ $VERSION == 13.1* || $VERSION == 13.2* || $VERSION == 13.3* ]]; then
+    ./bin/img4 -i hax/DeviceTree.$BOARDID.$VERSION.im4p -o work/DeviceTree.raw
+    perl -pi -e 's/content-protect/content-protecV/g' work/DeviceTree.raw # disable data volume encryption temporarily as we are using iOS 12 SEP
+    ./bin/img4 -i work/DeviceTree.raw -o tmp1/Firmware/all_flash/$DEVICETREE -A -T dtre
+else
+    cp -v hax/DeviceTree.$BOARDID.$VERSION.im4p tmp1/Firmware/all_flash/$DEVICETREE
+fi
 #
 ./bin/apfs-dmg extract $rootfs_13_dmg work/rootfs13.dmg
-./bin/apfs-tool work/rootfs13.dmg grow 6000000000
+if [[ $VERSION == 14.* ]]; then
+    grow_to="6600000000"
+    #cp -v tmp2/Firmware/$rootfs_13_dmg_name.trustcache tmp1/Firmware/$rootfs_12_dmg_name.trustcache
+else
+    grow_to="6400000000"
+fi
+./bin/apfs-tool work/rootfs13.dmg grow $grow_to
 hdiutil attach $rootfs_12_dmg -mountpoint rootfs12
 hdiutil attach work/rootfs13.dmg -mountpoint rootfs13
 hdiutil attach $rootfs_13_ipad_dmg -mountpoint rootfs13ipad
@@ -5156,13 +5352,22 @@ find rootfs12/System/Library/Extensions/AGXMetalA8.bundle > work/list2.txt
 find rootfs12/usr/share/firmware/wifi > work/list3.txt
 find rootfs12 -iregex '.*n102.*' -type f -exec /bin/sh -c 'dirname="$(echo "{}" | sed -E '\''s|^rootfs12(/.+)/.+$|\1|'\'')"; filename="$(echo "{}" | sed -E '\''s|rootfs12/.+/(.+)$|\1|'\'')"; mkdir -p "rootfs13/${dirname}"; cp -anv "{}" "rootfs13/${dirname}/${filename}";' \;
 cp -av rootfs12/usr/share/firmware/wifi rootfs13/usr/share/firmware
+if [[ $VERSION == 14.* ]]; then
+    # PlatformConfig stuff.
+    cp -v rootfs13/usr/share/firmware/wifi/baccus-2-PlatformConfig.plist rootfs13/usr/share/firmware/wifi/bacchus-PlatformConfig.plist
+    addition="-14"
+else
+    addition=""
+fi
 # bluetoothd fixup
 cp -v rootfs12/usr/sbin/BlueTool rootfs13/usr/sbin
-./bin/bluetoothdpatcher rootfs13/usr/sbin/bluetoothd work/bluetoothd.patch
+./bin/bluetoothdpatcher$addition rootfs13/usr/sbin/bluetoothd work/bluetoothd.patch
 ./bin/ldid -e rootfs13/usr/sbin/bluetoothd > work/ents.plist
 ./bin/ldid -Swork/ents.plist work/bluetoothd.patch
 cp -v work/bluetoothd.patch rootfs13/usr/sbin/bluetoothd
 chmod 755 rootfs13/usr/sbin/bluetoothd
+# Partial camera fix. Fixes flashlight fully
+cp -av rootfs13ipad/System/Library/PrivateFrameworks/H6ISPServices.framework rootfs13/System/Library/PrivateFrameworks
 # Proper graphics acceleration fixup
 cp -av rootfs13ipad/System/Library/Extensions/AGXMetalA8.bundle rootfs13/System/Library/Extensions
 cp -v rootfs13ipad/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64 rootfs13/System/Library/Caches/com.apple.dyld
@@ -5178,10 +5383,10 @@ cp -v rootfs13ipad/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64 
 # Patch kernels!
 ./bin/img4 -i tmp3/kernelcache.release.ipad5 -o work/kernel.raw
 ./bin/img4 -i work/kernelcache.release.n71 -o work/kernel-6s.raw
-./bin/kextport work/kernel.raw work/kernel-6s.raw work/kernel-chestnut.raw
-./bin/pmuipodhax work/kernel-chestnut.raw work/kernel.patch
-./bin/mthaxipod work/kernel.patch work/kernel.patch2
-./bin/wifihax work/kernel.patch2 work/kernel.patch3 rootfs12/usr/share/firmware/wifi
+./bin/kextport$addition work/kernel.raw work/kernel-6s.raw work/kernel-chestnut.raw
+./bin/pmuipodhax$addition work/kernel-chestnut.raw work/kernel.patch
+./bin/mthaxipod$addition work/kernel.patch work/kernel.patch2
+./bin/wifihax$addition work/kernel.patch2 work/kernel.patch3 rootfs12/usr/share/firmware/wifi
 ./bin/KPlooshFinder work/kernel.patch3 work/kernel.patch4
 ./bin/kerneldiff2 work/kernel.raw work/kernel.patch4 work/kernel.diff
 #./bin/kerneldiff2 work/kernel.raw work/kernel.patch3 work/kernel-boot.diff
@@ -5209,6 +5414,15 @@ mv -v custom.ipsw $restoredir/custom.ipsw
 ./bin/hfsplus work/ramdisk.raw rm usr/sbin/asr 
 ./bin/hfsplus work/ramdisk.raw add work/asr_patched usr/sbin/asr
 ./bin/hfsplus work/ramdisk.raw chmod 100755 usr/sbin/asr
+if [[ $VERSION == 14.* ]]; then 
+    ./bin/hfsplus work/ramdisk.raw extract usr/local/bin/restored_external work/restored_external
+    ./bin/skipssv work/restored_external work/restored_patch
+    ./bin/ldid -e work/restored_external > work/ents.plist
+    ./bin/ldid -Swork/ents.plist work/restored_patch
+    ./bin/hfsplus work/ramdisk.raw rm usr/local/bin/restored_external
+    ./bin/hfsplus work/ramdisk.raw add work/restored_patch usr/local/bin/restored_external
+    ./bin/hfsplus work/ramdisk.raw chmod 100755 usr/local/bin/restored_external
+fi
 # pack rdsk into im4p
 ./bin/img4 -i work/ramdisk.raw -o $restoredir/ramdisk.im4p -A -T rdsk
 # Wrap up
@@ -5244,24 +5458,40 @@ if [[ ! -f "$IPSW_PATH_DONOR" ]]; then
     exit 1
 fi
 
-if [[ $BUILD != 17A844 ]]; then
-    echo "Only iOS 13.1 is supported at the moment!"
-    exit 1
-fi
-
 echo "What does not work:"
-echo "1. Flashlight and Camera"
-echo "2. Rotation"
-echo "3. Some other issues that may not be mentioned"
-echo "4. Jailbreaking"
+echo "1. Rotation"
+echo "2. Some other issues that may not be mentioned"
+echo "3. Jailbreaking"
+if [[ $VERSION == 14.* ]]; then
+    echo "4. Camera"
+fi
 echo "What works:"
 echo "1. Native device activation via Apple's Servers"
-echo "2. Wi-Fi"
-echo "3. Audio"
-echo "4. Bluetooth (partially, but not confirmed to 100% work)"
-echo "5. Wallpaper, battery charge level status, maybe other things"
-echo "6. SEP functionality (not all of SEP is confirmed yet though)"
+if [[ $VERSION == 14.* ]]; then
+    echo "2. Flashlight"
+else
+    echo "2. Flashlight, and partial camera functionality (rear camera capturing is broken, front capturing 100% works)"
+fi
+echo "3. Wi-Fi"
+echo "4. Audio"
+echo "5. Bluetooth (partially, but not confirmed to 100% work)"
+echo "6. Wallpaper, battery charge level status, maybe other things"
+echo "7. SEP functionality (not all of SEP is confirmed yet though)"
 read -p "Press enter to continue"
+
+restoredir="restorefiles/$IDENTIFIER/$VERSION"
+
+if [[ ! -f "$restoredir/custom.ipsw" ]] && [[ ! -f "$restoredir/ramdisk.im4p" ]] && [[ ! -f "$restoredir/kernel.im4p" ]]; then
+    echo "Restore files does not exist, making new ones"
+    create_custom_ios13_ipsw
+else
+    echo "Restore files already exist"
+    read -p "Would you like to make new ones? (y/n): " restorefiles_remake
+    if [[ $restorefiles_remake == Y || $restorefiles_remake == y ]]; then
+        rm -rf "$restoredir"
+        create_custom_ios13_ipsw
+    fi
+fi
 
 dfu_helper
 pwn_device
@@ -5280,27 +5510,20 @@ if [[ -z "$SHSH_PATH" ]]; then
     exit 1
 fi
 
-restoredir="restorefiles/$IDENTIFIER/$VERSION"
-
-if [[ ! -f "$restoredir/custom.ipsw" ]] && [[ ! -f "$restoredir/ramdisk.im4p" ]] && [[ ! -f "$restoredir/kernel.im4p" ]]; then
-    echo "Restore files does not exist, making new ones"
-    create_custom_ios13_ipsw
-else
-    echo "Restore files already exist"
-    read -p "Would you like to make new ones? (y/n): " restorefiles_remake
-    if [[ $restorefiles_remake == Y || $restorefiles_remake == y ]]; then
-        rm -rf "$restoredir"
-        create_custom_ios13_ipsw
-    fi
-fi
 det_rsep_flag
 prepatch_ibssibec_fr
+if [[ $VERSION == 13.1* || $VERSION == 13.2* || $VERSION == 13.3* ]]; then
+    sepflag="--latest-sep"
+else
+    download_tvos13_sep
+    sepflag="--sep $sep_path --sep-manifest $manifest_path"
+fi
 while true; do
     set +e
     sudo FUTURERESTORE_I_SOLEMNLY_SWEAR_THAT_I_AM_UP_TO_NO_GOOD=1 \
         ./futurerestore/futurerestore -t $SHSH_PATH --use-pwndfu --skip-blob --rdsk $restoredir/ramdisk.im4p \
         --custom-latest $LATEST_VERSION \
-        --rkrn $restoredir/kernel.im4p --latest-sep \
+        --rkrn $restoredir/kernel.im4p $sepflag \
         $updatebb_flag $rsep_flag $restoredir/custom.ipsw
     EXIT_CODE=$?
     set -e
@@ -5334,16 +5557,18 @@ echo "After installing iOS 13, you must do a clean restore to head back to iOS 1
 echo ""
 echo "Options:"
 echo ""
-echo "1. Select Target IPSW (iPod touch 7, 13.1)"
+echo "1. Select Target IPSW (iPod touch 7, 13.x/14.0 beta 2)"
 echo "2. Select Base IPSW (iPod touch 6, $LATEST_VERSION)"
-echo "3. Select Donor IPSW (iPad mini 4, 13.1)"
-echo "4. Install iOS 13"
+echo "3. Select Donor IPSW (iPad mini 4, 13.x/14.0 beta 2)"
+echo "4. Install iOS 13 / 14.0 beta 2"
 echo "5. Back"
 read -p "Please input an option (1-4): " touch6_opts_select
 if [[ $touch6_opts_select == 1 ]]; then
     ipsw_selector target
-    if [[ $VERSION != 13.* ]]; then
-        echo "Only iOS 13 IPSW is allowed!"
+    if [[ $VERSION == 14.0 && $BUILD == 18A5319i ]]; then
+        echo "iOS 14.0b2 experimental support"
+    elif [[ $VERSION != 13.* ]]; then
+        echo "Only iOS 13 or 14.0 beta 2 IPSW is allowed!"
         exit 1
     fi
     opts_menu_ipodtouch6_ios13
@@ -5751,7 +5976,7 @@ elif [[ $tether_options == 2 ]]; then
     ipsw_selector base
     restore_tethered_opts
 elif [[ $tether_options == 3 ]]; then
-    if [[ $IDENTIFIER == iPhone11* || $IDENTIFIER == iPhone12* || $IDENTIFIER == iPad11* ]]; then
+    if [[ $IDENTIFIER == iPhone11* || $IDENTIFIER == iPhone12* || $IDENTIFIER == iPad11* || $IDENTIFIER == iPad12* ]]; then
         do_tethered_restore_a12_a13
     elif [[ $VERSION == 7.* || $VERSION == 8.* || $VERSION == 9.* ]]; then
         if [[ $VERSION == 8.* ]]; then
@@ -5778,7 +6003,7 @@ elif [[ $tether_options == 3 ]]; then
                 sleep 4
                 JAILBREAK=0
             fi
-        elif [[ $VERSION == 7.* ]]; then
+        elif [[ $VERSION == 7.* && $VERSION != 7.0 ]]; then
             read -p "Would you like to jailbreak as part of this restore? (y/N): " jailbreak_opts
             if [[ $jailbreak_opts == y || $jailbreak_opts == Y ]]; then
                 JAILBREAK=1
@@ -5926,7 +6151,7 @@ if [[ $IDENTIFIER == iPad5,1 ]]; then
     read -p "Please input an option (1-6): " restore_options
 elif [[ $IDENTIFIER == iPod7,1 ]]; then
     # add special option
-    echo "5. Install iOS 13"
+    echo "5. Install iOS 13 / 14.0 beta 2"
     echo "6. Back"
     read -p "Please input an option (1-6): " restore_options
 else
@@ -6223,10 +6448,7 @@ else
     dfu_helper
 fi
 pwn_device
-curl -L -o bin/liter8ctl https://github.com/ahmadkamal09999-tech/usbliter8/raw/refs/heads/main/usbliter8ctl
-python3 bin/liter8ctl boot $sshrd_path/iBSS.patch || true
-echo "usbliter8ctl may error out."
-echo "The error may be normal as long as the Device enters iBSS recovery mode (screen Should remain blank but be detected as Recovery mode device)."
+LD_LIBRARY_PATH="lib" ./bin/primepwn $sshrd_path/iBSS.patch
 sleep 6
 echo "Checking if device is in Recovery mode"
 MODE=$(./bin/irecovery -q 2>/dev/null | grep "^MODE:" | cut -d ':' -f2 | xargs) || true
