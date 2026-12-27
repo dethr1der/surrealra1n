@@ -1,5 +1,5 @@
-v2.3 beta 10
+v2.4 beta
 
 RELEASE NOTES:
 
-Switch from usbliter8ctl to primepwn as some users python environments break iBSS send...
+Add experimental iPadOS 17.0 upgrade support for the iPad mini 4.
